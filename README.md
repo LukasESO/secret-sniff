@@ -1,6 +1,6 @@
 # secret-sniff
 
-[![CI](https://github.com/LukasESO/secret-sniff/actions/workflows/ci.yml/badge.svg)](https://github.com/LukasESO/secret-sniff/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/secret-sniff)](https://pypi.org/project/secret-sniff/) [![Python](https://img.shields.io/pypi/pyversions/secret-sniff)](https://pypi.org/project/secret-sniff/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/LukasESO/secret-sniff/actions/workflows/ci.yml/badge.svg)](https://github.com/LukasESO/secret-sniff/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A fast, zero-runtime-dependency Python CLI and library for finding accidentally exposed credentials in files and Git changes. Findings are always masked; the scanner skips binary files and common generated directories.
 
@@ -9,7 +9,7 @@ A fast, zero-runtime-dependency Python CLI and library for finding accidentally 
 ## Install
 
 ```bash
-python -m pip install secret-sniff
+python -m pip install git+https://github.com/LukasESO/secret-sniff.git
 ```
 
 Python 3.10 or newer is required. The installed package has no third-party runtime dependencies.

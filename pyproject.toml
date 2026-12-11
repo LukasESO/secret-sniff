@@ -25,6 +25,11 @@ classifiers = [
   "Topic :: Software Development :: Quality Assurance",
 ]
 
+[project.urls]
+Homepage = "https://github.com/LukasESO/secret-sniff"
+Repository = "https://github.com/LukasESO/secret-sniff"
+Issues = "https://github.com/LukasESO/secret-sniff/issues"
+
 [project.scripts]
 secret-sniff = "secret_sniff.cli:main"
 
