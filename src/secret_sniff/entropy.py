@@ -2,7 +2,7 @@
 
 import math
 import re
-from typing import Iterator
+from collections.abc import Iterator
 
 _SUSPICIOUS_ASSIGNMENT = re.compile(
     r"(?i)\b(?:api[_-]?key|secret|token|password|passwd|credential|auth[_-]?key)\b"

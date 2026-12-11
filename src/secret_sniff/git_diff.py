@@ -1,8 +1,8 @@
 """Git diff parsing and staged-change scanning."""
 
-from dataclasses import dataclass
 import re
 import subprocess
+from dataclasses import dataclass
 from pathlib import Path
 
 from .ignore import is_ignored_path, is_suppressed_line, load_ignore_patterns
@@ -30,7 +30,7 @@ def parse_unified_diff(diff: str) -> list[AddedLine]:
     for line in diff.splitlines():
         if line.startswith("+++ "):
             file_name = line[4:]
-            current_path = file_name[2:] if file_name.startswith("b/") else file_name
+            current_path = file_name.removeprefix("b/")
             if current_path == "/dev/null":
                 current_path = None
             in_hunk = False

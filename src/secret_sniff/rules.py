@@ -1,8 +1,7 @@
 """Built-in high-signal secret detection rules."""
 
-from dataclasses import dataclass
 import re
-from typing import Pattern
+from dataclasses import dataclass
 
 
 @dataclass(frozen=True, slots=True)
@@ -11,7 +10,7 @@ class Rule:
 
     rule_id: str
     description: str
-    pattern: Pattern[str]
+    pattern: re.Pattern[str]
     secret_group: int = 0
 
 
@@ -23,7 +22,7 @@ RULES: tuple[Rule, ...] = (
     Rule("slack-token", "Slack access token", re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b")),
     Rule("openai-key", "OpenAI API key", re.compile(r"\bsk-(?!ant-)(?:proj-)?[A-Za-z0-9_-]{20,}\b")),
     Rule("anthropic-key", "Anthropic API key", re.compile(r"\bsk-ant-[A-Za-z0-9_-]{20,}\b")),
-    Rule("private-key", "PEM private key header", re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----", re.I)),
+    Rule("private-key", "PEM private key header", re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----", re.IGNORECASE)),
     Rule("database-url", "Database URL with embedded password", re.compile(r"(?i)\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis)://[^\s:/@]+:([^\s/@]+)@[^\s]+"), 1),
     Rule("jwt", "JSON Web Token", re.compile(r"\beyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}\b")),
 )

@@ -2,10 +2,10 @@
 
 import argparse
 import json
-from pathlib import Path
 import subprocess
 import sys
-from typing import Sequence
+from collections.abc import Sequence
+from pathlib import Path
 
 from . import __version__
 from .git_diff import scan_git_diff, scan_git_staged

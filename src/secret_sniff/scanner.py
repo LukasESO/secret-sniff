@@ -1,7 +1,7 @@
 """Text and filesystem scanning implementation."""
 
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable
 
 from .entropy import suspicious_values
 from .ignore import IGNORED_DIRECTORIES, is_ignored_path, is_suppressed_line, load_ignore_patterns
