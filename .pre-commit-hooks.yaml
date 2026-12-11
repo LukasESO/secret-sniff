@@ -1,0 +1,6 @@
+- id: secret-sniff
+  name: secret-sniff
+  description: Scan staged Git changes for secrets
+  entry: secret-sniff staged
+  language: python
+  pass_filenames: false
