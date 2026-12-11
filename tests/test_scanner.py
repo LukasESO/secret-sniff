@@ -12,7 +12,7 @@ def test_detects_built_in_token_rules_without_exposing_values() -> None:
         "sk-proj-" + "G" * 25,
         "sk-ant-" + "H" * 25,
         "-----BEGIN " + "RSA " + "PRIVATE KEY-----",
-        "postgres://alice:password123456@db.example.test/app",
+        "postgres://alice:" + "password123456" + "@db.example.test/app",
         "eyJ" + "A" * 8 + "." + "B" * 12 + "." + "C" * 12,
     ]
     expected = {
@@ -28,10 +28,13 @@ def test_detects_built_in_token_rules_without_exposing_values() -> None:
 
 def test_suppressions_and_line_numbers() -> None:
     token = "ghp_" + "Z" * 30
-    findings = scan_text(f"safe = 1\nvalue = '{token}' # nosecret\nother = '{token}'", "config.py")
+    findings = scan_text(
+        f"safe = 1\nvalue = '{token}' # nosecret\nother = '{token}' # secret-sniff: ignore\nactive = '{token}'",
+        "config.py",
+    )
     assert len(findings) == 1
     assert findings[0].path == "config.py"
-    assert findings[0].line == 3
+    assert findings[0].line == 4
     assert token not in findings[0].masked_value
 
 
