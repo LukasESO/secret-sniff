@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import subprocess
 import sys
 from typing import Sequence
 
@@ -95,14 +96,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             findings = scan_git_diff(args.base, entropy_threshold=args.entropy_threshold)
         _write_findings(findings, as_json=args.json, as_sarif=args.sarif)
-    except (OSError, ValueError, RuntimeError) as error:
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"secret-sniff: {error}", file=sys.stderr)
         return 2
-    except Exception as error:
-        if error.__class__.__module__ == "subprocess":
-            print(f"secret-sniff: {error}", file=sys.stderr)
-            return 2
-        raise
     return 1 if findings else 0
 
 

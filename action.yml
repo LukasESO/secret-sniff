@@ -1,2 +1,30 @@
 name: secret-sniff
- description: Scan repository files for accidentally exposed secrets
+description: Scan repository files for accidentally exposed secrets
+inputs:
+  path:
+    description: File or directory to scan
+    required: false
+    default: .
+  sarif-file:
+    description: SARIF output path relative to the workspace
+    required: false
+    default: secret-sniff.sarif
+outputs:
+  sarif-file:
+    description: Path to the generated SARIF report
+    value: ${{ inputs.sarif-file }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Install secret-sniff
+      shell: bash
+      run: python -m pip install "${{ github.action_path }}"
+    - name: Scan and write SARIF
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        SARIF_FILE: ${{ inputs.sarif-file }}
+      run: secret-sniff scan "$SCAN_PATH" --sarif > "$GITHUB_WORKSPACE/$SARIF_FILE"
