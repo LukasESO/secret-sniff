@@ -33,3 +33,10 @@ def test_suppressions_and_line_numbers() -> None:
     assert findings[0].path == "config.py"
     assert findings[0].line == 3
     assert token not in findings[0].masked_value
+
+
+def test_openai_and_anthropic_rules_are_distinct() -> None:
+    openai = scan_text("sk-proj-" + "A" * 24)
+    anthropic = scan_text("sk-ant-" + "B" * 24)
+    assert [finding.rule_id for finding in openai] == ["openai-key"]
+    assert [finding.rule_id for finding in anthropic] == ["anthropic-key"]
