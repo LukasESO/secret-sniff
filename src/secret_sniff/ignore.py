@@ -4,7 +4,7 @@ from fnmatch import fnmatch
 from pathlib import Path
 
 IGNORED_DIRECTORIES = frozenset({".git", "node_modules", ".venv", "venv", "__pycache__", "dist", "build"})
-INLINE_MARKERS = ("#nosecret", "# secret-sniff: ignore")
+INLINE_MARKERS = ("#nosecret", "# nosecret", "# secret-sniff: ignore")
 
 
 def load_ignore_patterns(root: Path) -> tuple[str, ...]:
